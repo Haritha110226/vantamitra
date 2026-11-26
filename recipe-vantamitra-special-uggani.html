@@ -45,6 +45,38 @@ h1{line-height:1.3}
 li{margin-bottom:10px}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
 .tip{background:#f0f5ed;padding:15px;border-radius:9px}
+.related-recipes {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e9e3;
+}
+
+.related-recipes h2 {
+  margin-bottom: 15px;
+  color: #244b35;
+}
+
+.related-recipes-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.related-recipe-link {
+  display: block;
+  padding: 14px;
+  background: #f0f5ed;
+  border-radius: 9px;
+  color: #244b35;
+  text-decoration: none;
+  font-weight: bold;
+  border: 1px solid #e2eadf;
+}
+
+.related-recipe-link:hover {
+  background: #e5efe1;
+  text-decoration: underline;
+}
 footer{text-align:center;padding:25px;color:#687568}
 @media print{
 header,.actions,.servings,footer{display:none!important}
@@ -329,6 +361,23 @@ ${r.ingredientSections
 
       <h2>${language === "en" ? "Beginner's tip" : "చిన్న చిట్కా"}</h2>
       <p class="tip">${tip}</p>
+      <div class="related-recipes">
+  <h2>${language === "en" ? "You May Also Like" : "మీకు నచ్చే మరిన్ని వంటకాలు"}</h2>
+
+  <div class="related-recipes-list">
+    <a class="related-recipe-link" href="recipe-vantamitra-special-poha.html">
+      ${language === "en" ? "VantaMitra Special Poha →" : "వంటమిత్ర స్పెషల్ అటుకుల ఉప్మా →"}
+    </a>
+
+    <a class="related-recipe-link" href="recipe-vantamitra-homestyle-semiya-upma.html">
+      ${language === "en" ? "Homestyle Semiya Upma →" : "ఇంటివంట సేమియా ఉప్మా →"}
+    </a>
+
+    <a class="related-recipe-link" href="recipe-traditional-sweet-pongal.html">
+      ${language === "en" ? "Traditional Sweet Pongal →" : "సాంప్రదాయ స్వీట్ పొంగల్ →"}
+    </a>
+  </div>
+</div>
     </div>`;
 }
 

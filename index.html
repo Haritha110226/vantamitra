@@ -568,6 +568,10 @@ function toggleFavorite(event, recipeId) {
   renderRecipes();
 }
 function getRecipePageUrl(recipe) {
+  if (recipe.pageUrl) {
+    return recipe.pageUrl;
+  }
+
   const slug = recipe.title
     .trim()
     .toLowerCase()
@@ -634,7 +638,7 @@ const category = categoryNames[r.category]?.[language] || r.category;
   </button>
 </div>
      <div class="recipe-info">
-       <h3>${title}</h3>
+       <h3><a href="${getRecipePageUrl(r)}">${title}</a></h3>
        <p>${desc}</p>
        <div class="recipe-meta">
          <span>◷ ${r.time}</span>
@@ -811,7 +815,8 @@ function printRecipe() {
   if (!printWindow) {
     alert("Please allow pop-ups to print this recipe.");
     return;
-  }
+  } 
+  
 
   const ingredientList = ingredients.map(item =>
     `<li>${scaleIngredient(item, activeRecipe.servings, currentServings)}</li>`
@@ -876,15 +881,15 @@ function printRecipe() {
       <h2>${language === "en" ? "Beginner's Tip" : "ప్రారంభకులకు చిట్కా"}</h2>
       <p class="tip">${tip}</p>
 
-      <p>VantaMitra · వంటమిత్ర</p>
+  <p>VantaMitra · వంటమిత్ర</p>
 
-      <script>
-        window.onload = function() {
-          window.print();
-        };
-      <\/script>
-    </body>
-    </html>
+<script>
+  window.onload = function() {
+    window.print();
+  };
+<\/script>
+</body>
+</html>
   `);
 
   printWindow.document.close();
@@ -955,7 +960,8 @@ if ("serviceWorker" in navigator) {
       .then(() => console.log("VantaMitra app is ready"))
       .catch(error => console.error("Service worker error:", error));
   });
-}
+} 
+
 </script>
 </body>
 </html>
